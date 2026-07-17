@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06070c" />
   <title>Vishwajeet Singh Solanki — Software Engineer</title>
   <meta name="description" content="Vishwajeet Singh Solanki — Software Engineer at Dream11, IIT Kharagpur CSE. Building low-latency distributed systems, real-time leaderboards, and AI-powered products." />
   <meta name="author" content="Vishwajeet Singh Solanki" />
@@ -20,6 +21,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
 </head>
 <body>
+
+  <a class="skip-link" href="#about">Skip to content</a>
 
   <!-- ============ PRELOADER ============ -->
   <div class="loader" id="loader">
@@ -66,11 +69,12 @@
         <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg>
         <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
-      <button class="nav__burger" id="navBurger" aria-label="Menu" data-cursor="hover">
+      <button class="nav__burger" id="navBurger" aria-label="Menu" aria-expanded="false" data-cursor="hover">
         <span></span><span></span>
       </button>
     </div>
   </header>
+  <div class="nav__backdrop" id="navBackdrop" aria-hidden="true"></div>
 
   <main>
 
@@ -120,6 +124,29 @@
           </a>
         </div>
       </div>
+
+      <aside class="hero__visual reveal-up" aria-hidden="true">
+        <div class="code-card__float">
+          <div class="code-card tilt" data-cursor="hover">
+            <div class="code-card__bar">
+              <span></span><span></span><span></span>
+              <em>vishwajeet.json</em>
+            </div>
+            <pre class="code-card__body"><code>{
+  <span class="ck">"role"</span>: <span class="cs">"Software Engineer"</span>,
+  <span class="ck">"company"</span>: <span class="cs">"Dream11"</span>,
+  <span class="ck">"college"</span>: <span class="cs">"IIT Kharagpur"</span>,
+  <span class="ck">"leaderboard"</span>: <span class="cs">"50M entries &lt; 7s"</span>,
+  <span class="ck">"peak_traffic"</span>: <span class="cs">"8M+ req/min"</span>,
+  <span class="ck">"side_quest"</span>: <span class="cs">"GoBrief · 500+ books"</span>,
+  <span class="ck">"coffee"</span>: <span class="cn">Infinity</span>
+}</code></pre>
+            <div class="code-card__status">
+              <span class="code-card__pulse"></span> all systems nominal · shipping daily
+            </div>
+          </div>
+        </div>
+      </aside>
 
       <div class="hero__scroll" data-cursor="hover">
         <span>Scroll</span>

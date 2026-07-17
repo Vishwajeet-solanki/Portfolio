@@ -232,8 +232,16 @@ function runCounters() {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  if (burger) burger.addEventListener('click', () => navEl.classList.toggle('open'));
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navEl.classList.remove('open')));
+  const backdrop = document.getElementById('navBackdrop');
+  function setMenu(open) {
+    navEl.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    if (burger) burger.setAttribute('aria-expanded', String(open));
+  }
+  if (burger) burger.addEventListener('click', () => setMenu(!navEl.classList.contains('open')));
+  if (backdrop) backdrop.addEventListener('click', () => setMenu(false));
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   // active section highlight
   const sections = [...document.querySelectorAll('section[id]')];
@@ -256,13 +264,20 @@ function runCounters() {
 (function theme() {
   const root = document.documentElement;
   const btn  = document.getElementById('themeToggle');
+  const meta = document.querySelector('meta[name="theme-color"]');
   const saved = localStorage.getItem('vss-theme');
   if (saved) root.setAttribute('data-theme', saved);
+
+  const syncMeta = () => {
+    if (meta) meta.content = root.getAttribute('data-theme') === 'dark' ? '#06070c' : '#f4f5f9';
+  };
+  syncMeta();
 
   btn && btn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     localStorage.setItem('vss-theme', next);
+    syncMeta();
   });
 })();
 
