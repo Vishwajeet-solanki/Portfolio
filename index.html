@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vishwajeet Singh Solanki — Software Engineer</title>
+  <meta name="description" content="Vishwajeet Singh Solanki — Software Engineer at Dream11, IIT Kharagpur CSE. Building low-latency distributed systems, real-time leaderboards, and AI-powered products." />
+  <meta name="author" content="Vishwajeet Singh Solanki" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Vishwajeet Singh Solanki — Software Engineer" />
+  <meta property="og:description" content="Software Engineer @ Dream11 · IIT Kharagpur. Low-latency systems, real-time leaderboards & AI products." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="loader" id="loader">
+    <div class="loader__inner">
+      <div class="loader__name">
+        <span>V</span><span>S</span><span>S</span>
+      </div>
+      <div class="loader__bar"><div class="loader__bar-fill" id="loaderFill"></div></div>
+      <div class="loader__pct" id="loaderPct">0%</div>
+    </div>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ============ SCROLL PROGRESS ============ -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============ ANIMATED BACKGROUND ============ -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+    <span class="blob blob--3"></span>
+  </div>
+  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__logo" data-cursor="hover">
+      <span class="nav__logo-mark">VS</span>
+      <span class="nav__logo-dot"></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#about" data-cursor="hover">About</a>
+      <a href="#experience" data-cursor="hover">Experience</a>
+      <a href="#projects" data-cursor="hover">Projects</a>
+      <a href="#skills" data-cursor="hover">Skills</a>
+      <a href="#contact" data-cursor="hover">Contact</a>
+    </nav>
+    <div class="nav__right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" data-cursor="hover">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke-linecap="round"/></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="nav__burger" id="navBurger" aria-label="Menu" data-cursor="hover">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal-up">
+          <span class="hero__eyebrow-dot"></span> Available for great problems
+        </p>
+        <h1 class="hero__title">
+          <span class="line"><span class="word">Vishwajeet</span></span>
+          <span class="line"><span class="word">Singh <span class="grad">Solanki</span></span></span>
+        </h1>
+        <div class="hero__roles reveal-up">
+          <span class="hero__roles-static">I build</span>
+          <span class="hero__roles-rotator" id="roleRotator">
+            <span>low-latency systems</span>
+            <span>real-time leaderboards</span>
+            <span>scalable backends</span>
+            <span>AI-powered products</span>
+          </span>
+        </div>
+        <p class="hero__bio reveal-up">
+          Software Engineer @ <strong>Dream11</strong> · CSE @ <strong>IIT Kharagpur</strong>.
+          I architect distributed systems that stay fast under millions of requests —
+          from ranking <strong>50M entries in&nbsp;under&nbsp;7s</strong> to shipping offline-first mobile apps.
+        </p>
+        <div class="hero__cta reveal-up">
+          <a href="#projects" class="btn btn--primary magnetic" data-cursor="hover">
+            <span>View my work</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="assets/Vishwajeet_Solanki_CV.pdf" download class="btn btn--ghost magnetic" data-cursor="hover">
+            <span>Download CV</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v12M8 11l4 4 4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="hero__socials reveal-up">
+          <a href="https://github.com/Vishwajeet-solanki" target="_blank" rel="noopener" data-cursor="hover" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.4 2.9 8.2 6.8 9.5.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1 .8-.2 1.6-.3 2.5-.3.8 0 1.7.1 2.5.3 1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.7-4.6 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5C19.1 20.2 22 16.4 22 12c0-5.5-4.5-10-10-10z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/vishwajeet-singh-solanki" target="_blank" rel="noopener" data-cursor="hover" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>
+          </a>
+          <a href="mailto:vishwajeetsolanki99@gmail.com" data-cursor="hover" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 5h18v14H3z" fill="none"/><path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__scroll" data-cursor="hover">
+        <span>Scroll</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" id="stats">
+      <div class="stat" data-reveal>
+        <div class="stat__num"><span class="counter" data-target="50" data-suffix="M">0</span></div>
+        <div class="stat__label">Entries ranked &lt; 7s</div>
+      </div>
+      <div class="stat" data-reveal>
+        <div class="stat__num"><span class="counter" data-target="8" data-suffix="M+">0</span></div>
+        <div class="stat__label">Requests / minute peak</div>
+      </div>
+      <div class="stat" data-reveal>
+        <div class="stat__num"><span class="counter" data-target="22" data-suffix="">0</span></div>
+        <div class="stat__label">Production REST APIs</div>
+      </div>
+      <div class="stat" data-reveal>
+        <div class="stat__num"><span class="counter" data-target="500" data-suffix="+">0</span></div>
+        <div class="stat__label">Books in AI pipeline</div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="section__head" data-reveal>
+        <span class="section__index">01</span>
+        <h2 class="section__title">About</h2>
+      </div>
+      <div class="about__grid">
+        <div class="about__text" data-reveal>
+          <p>
+            I'm a Software Engineer who loves the hard parts of scale — the moments where
+            latency, consistency, and throughput all fight each other. At <strong>Dream11</strong>,
+            I've built real-time leaderboards ranking <strong>50M entries in under 7 seconds</strong> and
+            multi-tenant platforms sustaining <strong>8M+ requests per minute</strong> during peak live gaming.
+          </p>
+          <p>
+            I graduated in Computer Science from <strong>IIT Kharagpur</strong>, where I also
+            co-authored a main-track paper at <strong>ACM Multimedia 2025</strong> on toxicity in
+            political discourse. Outside of work, I'm shipping <strong>GoBrief</strong> — an
+            offline-first Android audiobook app on a serverless stack, solo.
+          </p>
+          <p class="about__tags">
+            <span data-cursor="hover">Distributed Systems</span>
+            <span data-cursor="hover">Low-latency</span>
+            <span data-cursor="hover">Backend</span>
+            <span data-cursor="hover">AI Pipelines</span>
+          </p>
+        </div>
+        <div class="about__facts" data-reveal>
+          <div class="fact"><span class="fact__k">Currently</span><span class="fact__v">SWE @ Dream11</span></div>
+          <div class="fact"><span class="fact__k">Education</span><span class="fact__v">B.Tech CSE, IIT Kharagpur</span></div>
+          <div class="fact"><span class="fact__k">Focus</span><span class="fact__v">Scalable distributed backends</span></div>
+          <div class="fact"><span class="fact__k">Location</span><span class="fact__v">India · Remote-friendly</span></div>
+          <div class="fact"><span class="fact__k">JEE Advanced</span><span class="fact__v">AIR 255 · 2021</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section experience" id="experience">
+      <div class="section__head" data-reveal>
+        <span class="section__index">02</span>
+        <h2 class="section__title">Experience</h2>
+      </div>
+
+      <div class="timeline">
+        <!-- Dream11 -->
+        <article class="tl-item" data-reveal>
+          <div class="tl-item__dot"></div>
+          <div class="tl-item__meta">
+            <span class="tl-item__date">Jul 2025 — Jun 2026</span>
+            <h3 class="tl-item__role">Software Engineer</h3>
+            <span class="tl-item__org">Dream11</span>
+          </div>
+          <div class="tl-item__body">
+            <div class="sub-card" data-cursor="hover">
+              <h4>Contest Leaderboard Platform</h4>
+              <ul>
+                <li>Architected a low-latency real-time leaderboard ranking <strong>50M entries in under 7s</strong>.</li>
+                <li>Sustained <strong>8M+ requests/min</strong> during peak live gaming with high availability.</li>
+                <li>Embedded scoring in Spark executors as a two-phase in-process computation — <strong>zero per-spot network calls</strong>.</li>
+                <li>Designed a salted Spark ranking pipeline with Aerospike score-to-rank maps for <strong>O(1) rank lookups</strong>.</li>
+              </ul>
+            </div>
+            <div class="sub-card" data-cursor="hover">
+              <h4>Order Management System</h4>
+              <ul>
+                <li>Built a multi-tenant OMS from scratch with <strong>Vert.x, PostgreSQL &amp; Redis</strong> — 22 REST APIs.</li>
+                <li>Dual order flows (Exclusive row-level locking + Open quantity) with <strong>92% test coverage</strong>.</li>
+                <li>Engineered for <strong>50K req/min</strong> peak with inventory consistency under load.</li>
+                <li>Shipped with Docker, GitHub Actions CI/CD, AWS ECS, OpenTelemetry &amp; Grafana observability.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- CNeRG -->
+        <article class="tl-item" data-reveal>
+          <div class="tl-item__dot"></div>
+          <div class="tl-item__meta">
+            <span class="tl-item__date">Oct 2023 — May 2025</span>
+            <h3 class="tl-item__role">Undergraduate Researcher</h3>
+            <span class="tl-item__org">CNeRG · IIT Kharagpur</span>
+          </div>
+          <div class="tl-item__body">
+            <div class="sub-card" data-cursor="hover">
+              <h4>Toxicity Begets Toxicity — Political Podcasts</h4>
+              <ul>
+                <li>Co-authored a main-track paper at <strong>ACM Multimedia 2025</strong> (A*, Dublin) on toxic conversation chains.</li>
+                <li>Built a <strong>52-podcast, 12,322-episode corpus</strong> with Whisper + Pyannote + Perspective API.</li>
+                <li>Hand-annotated 200 chains for change-point detection; prototyped LLM methods to predict toxicity trajectory.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects">
+      <div class="section__head" data-reveal>
+        <span class="section__index">03</span>
+        <h2 class="section__title">Selected Work</h2>
+      </div>
+
+      <div class="proj-grid">
+        <!-- GoBrief -->
+        <article class="proj-card tilt" data-reveal data-cursor="hover">
+          <div class="proj-card__glow"></div>
+          <div class="proj-card__top">
+            <span class="proj-card__badge">Solo · Android</span>
+            <span class="proj-card__year">2026</span>
+          </div>
+          <h3 class="proj-card__title">GoBrief</h3>
+          <p class="proj-card__desc">
+            A full-featured Android audiobook &amp; learning app (React Native + Expo, TypeScript)
+            on a serverless Firebase + Cloudflare stack with RevenueCat subscriptions — closed beta
+            on Google Play, architected for ~10k MAU at near-zero infra cost.
+          </p>
+          <ul class="proj-card__points">
+            <li>Offline-first engine: Firestore→SQLite sync, AES-256 audio DRM, gapless playback.</li>
+            <li>n8n-orchestrated multi-agent AI pipeline scaling past <strong>500 books</strong>.</li>
+          </ul>
+          <div class="proj-card__tags">
+            <span>React Native</span><span>TypeScript</span><span>Firebase</span><span>Cloudflare</span><span>RevenueCat</span>
+          </div>
+        </article>
+
+        <!-- Dream11 Leaderboard -->
+        <article class="proj-card tilt" data-reveal data-cursor="hover">
+          <div class="proj-card__glow"></div>
+          <div class="proj-card__top">
+            <span class="proj-card__badge">Dream11 · Backend</span>
+            <span class="proj-card__year">2025</span>
+          </div>
+          <h3 class="proj-card__title">Real-Time Leaderboard</h3>
+          <p class="proj-card__desc">
+            A low-latency contest leaderboard ranking <strong>50M entries in under 7 seconds</strong>,
+            sustaining 8M+ requests/min at peak with in-memory Spark scoring and O(1) Aerospike rank lookups.
+          </p>
+          <ul class="proj-card__points">
+            <li>Two-phase in-process scoring — zero per-spot network calls.</li>
+            <li>Salted Spark pipeline decoupling batch recompute from sub-ms reads.</li>
+          </ul>
+          <div class="proj-card__tags">
+            <span>Spark</span><span>Aerospike</span><span>Java</span><span>RxJava3</span>
+          </div>
+        </article>
+
+        <!-- Dream11 OMS -->
+        <article class="proj-card tilt" data-reveal data-cursor="hover">
+          <div class="proj-card__glow"></div>
+          <div class="proj-card__top">
+            <span class="proj-card__badge">Dream11 · Platform</span>
+            <span class="proj-card__year">2025</span>
+          </div>
+          <h3 class="proj-card__title">Multi-Tenant OMS</h3>
+          <p class="proj-card__desc">
+            A multi-tenant Order Management System built ground-up with Vert.x, PostgreSQL &amp; Redis —
+            22 REST APIs powering both lottery and e-commerce flows on one platform.
+          </p>
+          <ul class="proj-card__points">
+            <li>Exclusive (row-level lock) + Open order flows · 92% test coverage.</li>
+            <li>50K req/min with Docker, AWS ECS, CI/CD &amp; OpenTelemetry.</li>
+          </ul>
+          <div class="proj-card__tags">
+            <span>Vert.x</span><span>PostgreSQL</span><span>Redis</span><span>AWS ECS</span>
+          </div>
+        </article>
+
+        <!-- Placeholder -->
+        <article class="proj-card proj-card--soon tilt" data-reveal data-cursor="hover">
+          <div class="proj-card__glow"></div>
+          <div class="proj-card__soon-inner">
+            <div class="proj-card__plus">+</div>
+            <h3 class="proj-card__title">More coming soon</h3>
+            <p class="proj-card__desc">Additional GitHub projects will land here. Check back — or explore the source on GitHub.</p>
+            <a href="https://github.com/Vishwajeet-solanki" target="_blank" rel="noopener" class="btn btn--ghost btn--sm magnetic" data-cursor="hover">
+              <span>Browse GitHub</span>
+              <svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section skills" id="skills">
+      <div class="section__head" data-reveal>
+        <span class="section__index">04</span>
+        <h2 class="section__title">Skills &amp; Toolkit</h2>
+      </div>
+
+      <div class="skills__grid">
+        <div class="skill-group" data-reveal>
+          <h4>Languages &amp; Frameworks</h4>
+          <div class="chips">
+            <span data-cursor="hover">Java</span><span data-cursor="hover">Python</span><span data-cursor="hover">C++</span>
+            <span data-cursor="hover">C</span><span data-cursor="hover">TypeScript</span><span data-cursor="hover">JavaScript</span>
+            <span data-cursor="hover">SQL</span><span data-cursor="hover">React Native</span><span data-cursor="hover">Vert.x</span>
+            <span data-cursor="hover">Spark</span><span data-cursor="hover">Django</span><span data-cursor="hover">Flask</span><span data-cursor="hover">RxJava3</span>
+          </div>
+        </div>
+        <div class="skill-group" data-reveal>
+          <h4>Datastores &amp; Tools</h4>
+          <div class="chips">
+            <span data-cursor="hover">PostgreSQL</span><span data-cursor="hover">Redis</span><span data-cursor="hover">Aerospike</span>
+            <span data-cursor="hover">MySQL</span><span data-cursor="hover">MongoDB</span><span data-cursor="hover">SQLite</span>
+            <span data-cursor="hover">Firestore</span><span data-cursor="hover">Caffeine</span><span data-cursor="hover">Git</span><span data-cursor="hover">RevenueCat</span>
+          </div>
+        </div>
+        <div class="skill-group" data-reveal>
+          <h4>Cloud &amp; Infrastructure</h4>
+          <div class="chips">
+            <span data-cursor="hover">AWS</span><span data-cursor="hover">Docker</span><span data-cursor="hover">GitHub Actions</span>
+            <span data-cursor="hover">OpenTelemetry</span><span data-cursor="hover">Grafana</span><span data-cursor="hover">GCP</span>
+            <span data-cursor="hover">Cloudflare Workers</span><span data-cursor="hover">Terraform</span>
+          </div>
+        </div>
+        <div class="skill-group" data-reveal>
+          <h4>Core Concepts</h4>
+          <div class="chips">
+            <span data-cursor="hover">REST APIs</span><span data-cursor="hover">Microservices</span>
+            <span data-cursor="hover">Data Structures &amp; Algorithms</span><span data-cursor="hover">Object-Oriented Design</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- marquee -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Low-latency</span><span>·</span><span>Distributed Systems</span><span>·</span><span>Real-time</span><span>·</span>
+          <span>Scalability</span><span>·</span><span>Backend</span><span>·</span><span>AI Pipelines</span><span>·</span>
+          <span>Low-latency</span><span>·</span><span>Distributed Systems</span><span>·</span><span>Real-time</span><span>·</span>
+          <span>Scalability</span><span>·</span><span>Backend</span><span>·</span><span>AI Pipelines</span><span>·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS + EDUCATION ============ -->
+    <section class="section extras" id="achievements">
+      <div class="extras__col" data-reveal>
+        <div class="section__head">
+          <span class="section__index">05</span>
+          <h2 class="section__title">Achievements</h2>
+        </div>
+        <ul class="award-list">
+          <li data-cursor="hover"><span class="award-list__badge">AIR 255</span> JEE Advanced 2021 — top of 0.18M candidates</li>
+          <li data-cursor="hover"><span class="award-list__badge">AIR 922</span> JEE Main 2021 — top of 1.3M candidates</li>
+          <li data-cursor="hover"><span class="award-list__badge">NTSE</span> National scholarship (NCERT), 2019</li>
+          <li data-cursor="hover"><span class="award-list__badge">ACM MM</span> Main-track paper, ACM Multimedia 2025 (A*)</li>
+        </ul>
+      </div>
+      <div class="extras__col" data-reveal>
+        <div class="section__head">
+          <span class="section__index">06</span>
+          <h2 class="section__title">Education</h2>
+        </div>
+        <ul class="edu-list">
+          <li data-cursor="hover">
+            <div class="edu-list__top"><strong>B.Tech, Computer Science &amp; Engineering</strong><span>2025</span></div>
+            <div class="edu-list__sub">IIT Kharagpur · CGPA 7.91 / 10</div>
+          </li>
+          <li data-cursor="hover">
+            <div class="edu-list__top"><strong>Class XII (CBSE)</strong><span>2021</span></div>
+            <div class="edu-list__sub">Shiv Jyoti International School, Kota · 93.6%</div>
+          </li>
+          <li data-cursor="hover">
+            <div class="edu-list__top"><strong>Class X (CBSE)</strong><span>2019</span></div>
+            <div class="edu-list__sub">Modern School, Kota · 95.6%</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="contact__inner" data-reveal>
+        <span class="section__index">07</span>
+        <h2 class="contact__title">Let's build something <span class="grad">fast</span>.</h2>
+        <p class="contact__sub">Open to interesting problems in distributed systems, backends, and AI products.</p>
+        <a href="mailto:vishwajeetsolanki99@gmail.com" class="contact__email magnetic" data-cursor="hover">
+          vishwajeetsolanki99@gmail.com
+        </a>
+        <div class="contact__links">
+          <a href="https://github.com/Vishwajeet-solanki" target="_blank" rel="noopener" class="magnetic" data-cursor="hover">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/vishwajeet-singh-solanki" target="_blank" rel="noopener" class="magnetic" data-cursor="hover">LinkedIn ↗</a>
+          <a href="assets/Vishwajeet_Solanki_CV.pdf" download class="magnetic" data-cursor="hover">Résumé ↓</a>
+          <a href="tel:+916350029817" class="magnetic" data-cursor="hover">Call ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Vishwajeet Singh Solanki</span>
+    <span class="footer__built">Built with ⚡ &amp; GSAP</span>
+    <button class="footer__top magnetic" id="toTop" data-cursor="hover" aria-label="Back to top">↑ Top</button>
+  </footer>
+
+  <!-- GSAP via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
