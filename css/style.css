@@ -349,6 +349,11 @@ strong { color: var(--text); font-weight: 600; }
    REVEAL ANIMATION HELPERS (GSAP toggles these)
    ===================================================================== */
 [data-reveal] { opacity: 0; transform: translateY(40px); }
+/* Post-reveal resting state — no !important so tilt/magnetic inline transforms still apply,
+   and clearing an inline transform falls back to `none`, not the hidden offset. */
+[data-reveal].revealed { opacity: 1; transform: none; }
+/* higher specificity than .revealed so the hover lift survives the reveal handoff */
+.stats .stat:hover { transform: translateY(-6px); }
 .reveal-up { opacity: 0; transform: translateY(30px); }
 .is-visible { opacity: 1 !important; transform: none !important; }
 

@@ -173,25 +173,48 @@ function startHeroIntro() {
 })();
 
 /* ---------------------------------------------------------------
-   8. SCROLL REVEALS + COUNTERS (GSAP ScrollTrigger)
+   8. SCROLL REVEALS + COUNTERS (IntersectionObserver + GSAP)
+   The tween hands off to the .revealed class and clears its inline
+   styles on complete, so transform ownership returns to CSS and the
+   tilt effect can set/clear inline transforms without the card
+   snapping back to the hidden offset.
 --------------------------------------------------------------- */
 (function reveals() {
-  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || prefersReduced) {
-    document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-visible'));
+  const items = document.querySelectorAll('[data-reveal]');
+  const show = el => el.classList.add('revealed');
+
+  if (typeof gsap === 'undefined' || prefersReduced || !('IntersectionObserver' in window)) {
+    items.forEach(show);
     runCounters();
     return;
   }
-  gsap.registerPlugin(ScrollTrigger);
 
-  gsap.utils.toArray('[data-reveal]').forEach(el => {
-    gsap.fromTo(el,
-      { y: 46, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' } }
-    );
-  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const el = en.target;
+      gsap.fromTo(el,
+        { y: 46, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+          onComplete() {
+            show(el);
+            gsap.set(el, { clearProps: 'transform,opacity' });
+          } }
+      );
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  items.forEach(el => io.observe(el));
 
-  ScrollTrigger.create({ trigger: '.stats', start: 'top 82%', once: true, onEnter: runCounters });
+  const stats = document.querySelector('.stats');
+  if (stats) {
+    const sio = new IntersectionObserver(ens => {
+      if (ens.some(e => e.isIntersecting)) { sio.disconnect(); runCounters(); }
+    }, { threshold: 0.3 });
+    sio.observe(stats);
+  } else {
+    runCounters();
+  }
 })();
 
 function runCounters() {
