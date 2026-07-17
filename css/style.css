@@ -12,8 +12,8 @@
   --border:        rgba(255,255,255,0.08);
   --border-strong: rgba(255,255,255,0.16);
   --text:          #ececf1;
-  --text-dim:      #9aa0b0;
-  --text-faint:    #5a6072;
+  --text-dim:      #b3b9c8;
+  --text-faint:    #8b92a8;
 
   --accent:   #7c5cff;   /* violet   */
   --accent-2: #22d3ee;   /* cyan     */
@@ -38,8 +38,8 @@
   --border:        rgba(10,12,25,0.09);
   --border-strong: rgba(10,12,25,0.16);
   --text:          #14161f;
-  --text-dim:      #4b5162;
-  --text-faint:    #9096a6;
+  --text-dim:      #3b414f;
+  --text-faint:    #656d80;
 }
 
 /* ---------- RESET ---------- */
